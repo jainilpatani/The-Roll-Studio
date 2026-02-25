@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory | The Roll Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+    <style>
+        .inventory-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+        }
+
+        .inventory-table th,
+        .inventory-table td {
+            text-align: left;
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .inventory-table th {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .inv-input {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.5rem;
+            border-radius: 4px;
+            width: 80px;
+            font-family: inherit;
+        }
+
+        .btn-update {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .btn-update:hover {
+            background: var(--primary-color);
+        }
+
+        .status-badge {
+            padding: 0.3rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            background: var(--success);
+        }
+
+        .status-low {
+            background: var(--secondary-color);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="assets/logo_single.png" alt="Logo" class="sidebar-logo">
+                <h2>Owner Portal</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="admin.html" class="nav-link"><span class="icon">📈</span> Live Orders</a>
+                </li>
+                <li class="nav-item"><a href="history.html" class="nav-link"><span class="icon">📜</span> History</a>
+                </li>
+                <li class="nav-item"><a href="#" class="nav-link active"><span class="icon">📦</span> Inventory</a></li>
+                <li class="nav-item"><a href="analytics.html" class="nav-link"><span class="icon">📊</span>
+                        Analytics</a></li>
+                <li class="nav-item"><a href="index.html" class="nav-link"><span class="icon">🌐</span> View Site</a>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="main-content" style="padding: 2rem 3rem; overflow-y: auto;">
+            <header style="margin-bottom: 2rem;">
+                <h1>Material Available</h1>
+                <p style="color: var(--text-muted);">Manage your stock levels to prevent shortages.</p>
+            </header>
+
+            <div class="order-card">
+                <table class="inventory-table">
+                    <thead>
+                        <tr>
+                            <th>Item Name</th>
+                            <th>Status</th>
+                            <th>Threshold</th>
+                            <th>Update Quantity</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventoryBody">
+                        <!-- Filled by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        async function fetchInventory() {
+            try {
+                const res = await fetch('/api/inventory');
+                if (res.status === 401) {
+                    window.location.href = '/login.html';
+                    return;
+                }
+                const data = await res.json();
+                renderInventory(data);
+            } catch (e) { console.error("Failed to load inventory"); }
+        }
+
+        function renderInventory(items) {
+            const tbody = document.getElementById('inventoryBody');
+            tbody.innerHTML = '';
+
+            items.forEach(item => {
+                const isLow = item.quantity <= item.threshold;
+                const statusHtml = isLow
+                    ? `<span class="status-badge status-low">Low Stock</span>`
+                    : `<span class="status-badge">In Stock</span>`;
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${item.item_name}</strong></td>
+                    <td>${statusHtml}</td>
+                    <td><span style="color: var(--text-muted);">${item.threshold} ${item.unit}</span></td>
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="number" id="qty-${item.id}" class="inv-input" value="${item.quantity}" step="0.5">
+                            <span style="color: var(--text-muted);">${item.unit}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <button class="btn-update" onclick="updateStock(${item.id})">Save</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        window.updateStock = async function (id) {
+            const newQty = parseFloat(document.getElementById(`qty-${id}`).value);
+            try {
+                await fetch(`/api/inventory/${id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ quantity: newQty })
+                });
+                fetchInventory(); // Refresh
+            } catch (e) { console.error(e); }
+        };
+
+        fetchInventory();
+    </script>
+</body>
+
+</html>

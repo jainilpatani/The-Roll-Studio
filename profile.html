@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | The Roll Studio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        body {
+            background: var(--bg-dark);
+            color: white;
+            padding-top: 80px;
+        }
+
+        .profile-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .profile-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .order-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .order-details p {
+            margin: 0.3rem 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .status-badge {
+            padding: 0.3rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            background: var(--primary-color);
+            color: white;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        .reorder-btn {
+            background: transparent;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .reorder-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .logout-btn {
+            color: var(--text-muted);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            color: white;
+        }
+
+        .track-link {
+            color: var(--secondary-color);
+            text-decoration: underline;
+            font-size: 0.9rem;
+            margin-left: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="assets/logo_single.png" alt="Logo" class="logo-img">
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="order.html" class="nav-link order-btn">Order Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="profile-container fade-in visible">
+        <div class="profile-header">
+            <h2>Welcome, <span id="userName">User</span>!</h2>
+            <a class="logout-btn" onclick="logout()">Logout</a>
+        </div>
+
+        <h3>Your Past Orders</h3>
+        <div id="ordersList">
+            <!-- Orders injected here -->
+            <p style="color: var(--text-muted);">Loading your history...</p>
+        </div>
+    </div>
+
+    <script>
+        function getCookie(name) {
+            let value = "; " + document.cookie;
+            let parts = value.split("; " + name + "=");
+            if (parts.length === 2) return parts.pop().split(";").shift();
+        }
+
+        // Extremely simple auth check for frontend display
+        if (!getCookie('customer_session')) {
+            window.location.href = 'login_customer.html';
+        }
+
+        async function fetchMyOrders() {
+            try {
+                const res = await fetch('/api/my_orders');
+                if (res.status === 401) {
+                    window.location.href = 'login_customer.html';
+                    return;
+                }
+                const orders = await res.json();
+                renderOrders(orders);
+            } catch (e) {
+                console.error(e);
+                document.getElementById('ordersList').innerHTML = '<p style="color: red;">Failed to load orders.</p>';
+            }
+        }
+
+        function renderOrders(orders) {
+            const list = document.getElementById('ordersList');
+            if (orders.length === 0) {
+                list.innerHTML = `<p style="color: var(--text-muted);">You haven't placed any orders yet. <a href="order.html" style="color: var(--primary-color);">Start ordering!</a></p>`;
+                return;
+            }
+
+            list.innerHTML = '';
+
+            // Set user name from latest order if available, or just keeping it simple
+            if (orders.length > 0) {
+                document.getElementById('userName').textContent = orders[0].customer.name;
+            }
+
+            orders.forEach(order => {
+                const date = new Date(order.timestamp).toLocaleDateString();
+                const itemsStr = `${order.details.quantity}x ${order.details.protein} with ${order.details.base}`;
+
+                let trackHtml = '';
+                if (order.status !== 'Completed' && order.status !== 'Cancelled') {
+                    trackHtml = `<a href="track.html?id=${order.id}" class="track-link">Track Live</a>`;
+                }
+
+                const card = document.createElement('div');
+                card.className = 'order-card';
+                card.innerHTML = `
+                    <div class="order-details">
+                        <h4 style="margin: 0 0 0.5rem 0;">Order ${order.id} <span style="font-weight: normal; color: var(--text-muted); font-size: 0.9rem;">• ${date}</span></h4>
+                        <p>${itemsStr}</p>
+                        <p>${order.details.total}</p>
+                        <span class="status-badge status-${order.status.toLowerCase()}">${order.status}</span>
+                        ${trackHtml}
+                    </div>
+                    <div>
+                        <button class="reorder-btn" onclick='reorder(${JSON.stringify(order)})'>Reorder</button>
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        window.reorder = async function (pastOrder) {
+            // Replicate order and post it again
+            const newOrder = {
+                id: 'ORD-' + Math.floor(Math.random() * 100000),
+                status: 'New',
+                timestamp: new Date().toISOString(),
+                customer: pastOrder.customer,
+                details: pastOrder.details,
+                total: pastOrder.total
+            };
+
+            try {
+                const res = await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(newOrder)
+                });
+
+                if (res.ok) {
+                    alert("Reorder successful! Sending you to tracker...");
+                    window.location.href = `track.html?id=${newOrder.id}`;
+                } else {
+                    alert("Failed to place reorder.");
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        };
+
+        window.logout = async function () {
+            await fetch('/api/logout');
+            window.location.href = 'index.html';
+        };
+
+        fetchMyOrders();
+    </script>
+</body>
+
+</html>

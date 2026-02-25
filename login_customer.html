@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Login | The Roll Studio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        body {
+            background: var(--bg-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 2rem;
+            box-sizing: border-box;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(226, 94, 62, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(255, 155, 80, 0.1) 0%, transparent 40%);
+        }
+
+        .login-box {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem;
+            border-radius: 12px;
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            /* Ensure the box sits above the background */
+            position: relative;
+            z-index: 10;
+        }
+
+        .login-box h2 {
+            margin-top: 0;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            border-radius: 6px;
+            font-family: inherit;
+            box-sizing: border-box;
+            transition: var(--transition-fast);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .btn-full {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            border-radius: 6px;
+        }
+
+        .error-msg {
+            color: #ff4757;
+            margin-top: -1rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .toggle-text {
+            margin-top: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .toggle-link {
+            color: var(--primary-color);
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .home-link {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 1px solid transparent;
+            transition: border-bottom-color 0.3s;
+        }
+
+        .home-link:hover {
+            border-bottom-color: var(--primary-color);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Link back to home -->
+    <a href="index.html" class="home-link">
+        <span style="font-size: 1.2rem;">←</span> Back to Home
+    </a>
+
+    <!-- Login Form -->
+    <div class="login-box fade-in visible" id="loginSection">
+        <img src="assets/logo_single.png" alt="Logo" style="height: 60px; margin-bottom: 1rem;">
+        <h2>Welcome Back</h2>
+        <form id="loginForm">
+            <input type="tel" id="loginPhone" class="form-control" placeholder="Phone Number" required>
+            <input type="password" id="loginPassword" class="form-control" placeholder="Password" required>
+            <div id="loginError" class="error-msg"></div>
+            <button type="submit" class="btn btn-primary btn-full">Login</button>
+        </form>
+        <p class="toggle-text">Don't have an account? <span class="toggle-link" onclick="toggleView('signup')">Sign
+                Up</span></p>
+    </div>
+
+    <!-- Signup Form -->
+    <div class="login-box fade-in" id="signupSection" style="display: none;">
+        <img src="assets/logo_single.png" alt="Logo" style="height: 60px; margin-bottom: 1rem;">
+        <h2>Create Account</h2>
+        <form id="signupForm">
+            <input type="text" id="signupName" class="form-control" placeholder="Full Name" required>
+            <input type="tel" id="signupPhone" class="form-control" placeholder="Phone Number" required>
+            <input type="password" id="signupPassword" class="form-control" placeholder="Password" required>
+            <div id="signupError" class="error-msg"></div>
+            <button type="submit" class="btn btn-primary btn-full">Sign Up</button>
+        </form>
+        <p class="toggle-text">Already have an account? <span class="toggle-link"
+                onclick="toggleView('login')">Login</span></p>
+    </div>
+
+    <script>
+        const loginSection = document.getElementById('loginSection');
+        const signupSection = document.getElementById('signupSection');
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+        const loginError = document.getElementById('loginError');
+        const signupError = document.getElementById('signupError');
+
+        function toggleView(view) {
+            if (view === 'signup') {
+                loginSection.style.display = 'none';
+                signupSection.style.display = 'block';
+                setTimeout(() => signupSection.classList.add('visible'), 50);
+            } else {
+                signupSection.style.display = 'none';
+                loginSection.style.display = 'block';
+                setTimeout(() => loginSection.classList.add('visible'), 50);
+            }
+        }
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const phone = document.getElementById('loginPhone').value;
+            const password = document.getElementById('loginPassword').value;
+
+            try {
+                const res = await fetch('/api/customer_login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ phone, password })
+                });
+
+                const data = await res.json();
+
+                if (data.success) {
+                    window.location.href = 'profile.html';
+                } else {
+                    loginError.textContent = data.error || 'Login failed';
+                    loginError.style.display = 'block';
+                }
+            } catch (err) {
+                loginError.textContent = 'Server error';
+                loginError.style.display = 'block';
+            }
+        });
+
+        signupForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('signupName').value;
+            const phone = document.getElementById('signupPhone').value;
+            const password = document.getElementById('signupPassword').value;
+
+            try {
+                const res = await fetch('/api/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, phone, password })
+                });
+
+                const data = await res.json();
+
+                if (data.success) {
+                    window.location.href = 'profile.html';
+                } else {
+                    signupError.textContent = data.error || 'Signup failed';
+                    signupError.style.display = 'block';
+                }
+            } catch (err) {
+                signupError.textContent = 'Server error';
+                signupError.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+
+</html>

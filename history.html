@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order History | The Roll Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+    <style>
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+        }
+
+        .history-table th,
+        .history-table td {
+            text-align: left;
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .history-table th {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .status-badge {
+            padding: 0.3rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            background: var(--success);
+        }
+
+        .detail-cell {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            max-width: 300px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="assets/logo_single.png" alt="Logo" class="sidebar-logo">
+                <h2>Owner Portal</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="admin.html" class="nav-link"><span class="icon">📈</span> Live Orders</a>
+                </li>
+                <li class="nav-item"><a href="history.html" class="nav-link active"><span class="icon">📜</span>
+                        History</a></li>
+                <li class="nav-item"><a href="inventory.html" class="nav-link"><span class="icon">📦</span>
+                        Inventory</a></li>
+                <li class="nav-item"><a href="analytics.html" class="nav-link"><span class="icon">📊</span>
+                        Analytics</a></li>
+                <li class="nav-item"><a href="index.html" class="nav-link"><span class="icon">🌐</span> View Site</a>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="main-content" style="padding: 2rem 3rem; overflow-y: auto;">
+            <header style="margin-bottom: 2rem;">
+                <h1>Past Orders</h1>
+                <p style="color: var(--text-muted);">View details of all completed orders.</p>
+            </header>
+
+            <div class="order-card" style="padding: 0;">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID & Time</th>
+                            <th>Customer</th>
+                            <th>Order Details</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyBody">
+                        <!-- Filled by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function formatTime(isoString) {
+            const date = new Date(isoString);
+            return date.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+        }
+
+        async function fetchHistory() {
+            try {
+                const res = await fetch('/api/orders');
+                if (res.status === 401) {
+                    window.location.href = '/login.html';
+                    return;
+                }
+                const orders = await res.json();
+                renderHistory(orders);
+            } catch (e) { console.error("Failed to load history"); }
+        }
+
+        function renderHistory(orders) {
+            const tbody = document.getElementById('historyBody');
+            tbody.innerHTML = '';
+
+            // Filter only completed orders (optional, or show all. Let's show all past and present, but maybe sort)
+            // Or just Completed
+            const pastOrders = orders.filter(o => o.status === 'Completed' || o.status === 'Cancelled' || o.status === 'Ready' || o.status === 'Preparing' || o.status === 'New');
+
+            pastOrders.forEach(order => {
+                const tr = document.createElement('tr');
+                let toppingsStr = order.details.toppings.length > 0 ? order.details.toppings.join(', ') : 'None';
+
+                let detailsStr = `
+                    <div><strong>Base:</strong> ${order.details.base}</div>
+                    <div><strong>Protein:</strong> ${order.details.protein}</div>
+                    <div><strong>Drink:</strong> ${order.details.drink || 'None'}</div>
+                    <div style="font-size: 0.8rem;"><strong>Adds:</strong> ${toppingsStr}</div>
+                    <div style="font-size: 0.8rem;"><strong>Qty:</strong> ${order.details.quantity}</div>
+                `;
+
+                tr.innerHTML = `
+                    <td>
+                        <strong>${order.id}</strong><br>
+                        <span style="color: var(--text-muted); font-size: 0.8rem;">${formatTime(order.timestamp)}</span>
+                    </td>
+                    <td>
+                        ${order.customer.name}<br>
+                        <span style="color: var(--text-muted); font-size: 0.8rem;">${order.customer.phone}</span>
+                    </td>
+                    <td class="detail-cell">${detailsStr}</td>
+                    <td><strong>${order.total}</strong></td>
+                    <td><span class="status-badge" style="${order.status !== 'Completed' ? 'background: var(--secondary-color);' : ''}">${order.status}</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        fetchHistory();
+    </script>
+</body>
+
+</html>

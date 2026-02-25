@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Dashboard | The Roll Studio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="assets/logo_single.png" alt="Logo" class="sidebar-logo">
+                <h2>Owner Portal</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active">
+                        <span class="icon">📈</span> Live Orders
+                    </a>
+                </li>
+                <li class="nav-item"><a href="history.html" class="nav-link"><span class="icon">📜</span>
+                        History</a></li>
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">
+                        <span class="icon">🌐</span> View Site
+                    </a>
+                </li>
+                <li class="nav-item"><a href="inventory.html?v=2" class="nav-link"><span class="icon">📦</span>
+                        Inventory</a></li>
+                <li class="nav-item"><a href="analytics.html?v=2" class="nav-link"><span class="icon">📊</span>
+                        Analytics</a></li>
+                <li class="nav-item"><a href="#" class="nav-link"><span class="icon">⚙️</span> Settings</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <h1>Live Orders</h1>
+                    <p>Manage incoming orders in real-time.</p>
+                </div>
+                <div class="header-right">
+                    <div class="stat-badge">
+                        <span class="pulse"></span>
+                        <span id="activeCount">0 Active</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="kanban-board">
+                <!-- Column: New -->
+                <div class="kanban-column" id="col-New">
+                    <div class="column-header new-header">
+                        <h3>New Orders</h3>
+                        <span class="count" id="count-New">0</span>
+                    </div>
+                    <div class="column-cards" id="list-New">
+                        <!-- Cards injected here -->
+                    </div>
+                </div>
+
+                <!-- Column: Preparing -->
+                <div class="kanban-column" id="col-Preparing">
+                    <div class="column-header prep-header">
+                        <h3>Preparing</h3>
+                        <span class="count" id="count-Preparing">0</span>
+                    </div>
+                    <div class="column-cards" id="list-Preparing">
+                        <!-- Cards injected here -->
+                    </div>
+                </div>
+
+                <!-- Column: Ready/Completed -->
+                <div class="kanban-column" id="col-Ready">
+                    <div class="column-header ready-header">
+                        <h3>Ready / Completed</h3>
+                        <span class="count" id="count-Ready">0</span>
+                    </div>
+                    <div class="column-cards" id="list-Ready">
+                        <!-- Cards injected here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Empty State Template -->
+    <template id="emptyStateTemplate">
+        <div class="empty-state">
+            <div class="empty-icon">🍽️</div>
+            <p>No orders here yet.</p>
+        </div>
+    </template>
+
+    <script src="admin.js"></script>
+</body>
+
+</html>

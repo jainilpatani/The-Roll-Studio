@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Roll Studio | Premium Naan Rolls</title>
+    <meta name="description"
+        content="Experience the authentic taste of street food with our premium, loaded Indian Naan Rolls.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="assets/logo_single.png" alt="The Roll Studio Logo" class="logo-img">
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#menu" class="nav-link">Menu</a></li>
+                <li><a href="about.html" class="nav-link">Our Story</a></li>
+                <li><a href="order.html" class="nav-link order-btn">Order Now</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title animate-up">Roll Into Flavor.</h1>
+            <p class="hero-subtitle animate-up delay-1">Premium, hand-crafted naan rolls packed with authentic Indian
+                spices, charred to perfection.</p>
+            <div class="hero-cta animate-up delay-2">
+                <a href="#menu" class="btn btn-primary">Explore Menu</a>
+                <a href="#about" class="btn btn-secondary">Discover More</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse"></div>
+        </div>
+    </header>
+
+    <!-- Menu Section -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Our Signatures</h2>
+                <p>Curated rolls wrapped in buttery, garlic naan.</p>
+            </div>
+
+            <div class="menu-filters fade-in">
+                <button class="filter-btn active" data-filter="all">All Rolls</button>
+                <button class="filter-btn" data-filter="mild">Mild</button>
+                <button class="filter-btn" data-filter="medium">Medium Spice</button>
+                <button class="filter-btn" data-filter="spicy">Extra Spicy</button>
+            </div>
+
+            <div class="menu-grid">
+                <!-- Card 1 -->
+                <div class="menu-card fade-up" data-category="medium">
+                    <div class="card-img-wrapper">
+                        <!-- Placeholder div for background image if needed, using hero image for now -->
+                        <div class="card-img" style="background-image: url('assets/hero.png');"></div>
+                        <span class="badge spice-level">🌶️🌶️ Medium</span>
+                        <span class="badge veg-badge" style="right: auto; left: 15px;">🍃 100% Veg</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Soya Chaap Tikka</h3>
+                        <p>Char-grilled soya chaap, pickled onions, mint chutney, wrapped in garlic naan.</p>
+                        <div class="card-footer">
+                            <span class="price">₹250</span>
+                            <button class="add-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="menu-card fade-up delay-1" data-category="mild">
+                    <div class="card-img-wrapper">
+                        <div class="card-img" style="background-image: url('assets/hero.png');"></div>
+                        <span class="badge veg-badge">🍃 100% Veg</span>
+                        <span class="badge" style="background: rgba(46, 138, 94, 0.5); right: auto; left: 15px;">🌶️
+                            Mild</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Paneer Makhani Roll</h3>
+                        <p>Soft paneer cubes in rich tomato gravy, crispy onions, cilantro.</p>
+                        <div class="card-footer">
+                            <span class="price">₹280</span>
+                            <button class="add-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="menu-card fade-up delay-2" data-category="spicy">
+                    <div class="card-img-wrapper">
+                        <div class="card-img" style="background-image: url('assets/hero.png');"></div>
+                        <span class="badge spice-level">🌶️🌶️🌶️ Spicy</span>
+                        <span class="badge veg-badge" style="right: auto; left: 15px;">🍃 100% Veg</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Spicy Mushroom Kadai</h3>
+                        <p>Wok-tossed mushrooms, bell peppers, fiery chili sauce, cooling yogurt drizzle.</p>
+                        <div class="card-footer">
+                            <span class="price">₹260</span>
+                            <button class="add-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Drink 1 -->
+                <div class="menu-card fade-up" data-category="mild">
+                    <div class="card-img-wrapper">
+                        <!-- Placeholder for drinks -->
+                        <div class="card-img" style="background-image: url('assets/hero.png');"></div>
+                        <span class="badge veg-badge">🍃 100% Veg</span>
+                        <span class="badge" style="background: rgba(52, 152, 219, 0.8); right: auto; left: 15px;">🧊
+                            Refreshing</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Smoked Cumin Chaas</h3>
+                        <p>Traditional spiced buttermilk smoked with roasting spices and fresh coriander.</p>
+                        <div class="card-footer">
+                            <span class="price">₹80</span>
+                            <button class="add-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Drink 2 -->
+                <div class="menu-card fade-up delay-1" data-category="mild">
+                    <div class="card-img-wrapper">
+                        <div class="card-img" style="background-image: url('assets/hero.png');"></div>
+                        <span class="badge veg-badge">🍃 100% Veg</span>
+                        <span class="badge" style="background: rgba(52, 152, 219, 0.8); right: auto; left: 15px;">🧊
+                            Refreshing</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Alphonso Mango Lassi</h3>
+                        <p>Rich, creamy yogurt blended with sweet Alphonso mangoes and a hint of cardamom.</p>
+                        <div class="card-footer">
+                            <span class="price">₹120</span>
+                            <button class="add-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Drink 3 -->
+                <div class="menu-card fade-up delay-2" data-category="mild">
+                    <div class="card-img-wrapper">
+                        <div class="card-img" style="background-image: url('assets/hero.png');"></div>
+                        <span class="badge veg-badge">🍃 100% Veg</span>
+                        <span class="badge" style="background: rgba(52, 152, 219, 0.8); right: auto; left: 15px;">🧊
+                            Refreshing</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Cardamom Rose Lassi</h3>
+                        <p>Fragrant rose syrup infused into sweet lassi, garnished with crushed pistachios.</p>
+                        <div class="card-footer">
+                            <span class="price">₹110</span>
+                            <button class="add-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Marquee Banner -->
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <span>FRESHLY BAKED NAAN</span> • <span>AUTHENTIC SPICES</span> • <span>HAND ROLLED</span> • <span>PREMIUM
+                INGREDIENTS</span> • <span>FRESHLY BAKED NAAN</span> • <span>AUTHENTIC SPICES</span> • <span>HAND
+                ROLLED</span> • <span>PREMIUM INGREDIENTS</span> •
+        </div>
+    </div>
+
+    <script src="script.js?v=2"></script>
+</body>
+
+</html>

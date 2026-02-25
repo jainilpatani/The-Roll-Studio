@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story | The Roll Studio</title>
+    <meta name="description" content="Discover the authentic story behind The Roll Studio's premium Indian Naan Rolls.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Specific styles for About page */
+        .hero-about {
+            background: url('assets/about_hero.png') center/cover no-repeat;
+            background-attachment: fixed;
+            /* Parallax effect */
+        }
+
+        .story-section {
+            padding: 8rem 0;
+            background: var(--bg-dark);
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 900px) {
+            .story-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .story-text h3 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .story-text p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .story-image-box {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .story-image-box img {
+            width: 100%;
+            display: block;
+            transition: transform 0.8s ease;
+        }
+
+        .story-image-box:hover img {
+            transform: scale(1.05);
+        }
+
+        .decor-line {
+            width: 60px;
+            height: 4px;
+            background: var(--accent-color);
+            margin: 2rem 0;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation (Reused) -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="assets/logo_single.png" alt="The Roll Studio Logo" class="logo-img">
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html#menu" class="nav-link">Menu</a></li>
+                <li><a href="about.html" class="nav-link">Our Story</a></li>
+                <li><a href="order.html" class="nav-link order-btn">Order Now</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Parallax Hero Section -->
+    <header class="hero hero-about" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content" style="text-align: center; margin: 0 auto;">
+            <h1 class="hero-title animate-up">The Spice Trail.</h1>
+            <p class="hero-subtitle animate-up delay-1" style="max-width: 800px; margin: 0 auto 2.5rem;">Born from the
+                vibrant chaos of local street markets, refined for the modern palate.</p>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse"></div>
+        </div>
+    </header>
+
+
+    <!-- Story Content Section -->
+    <section class="story-section">
+        <div class="container fade-up">
+            <div class="section-header">
+                <h2>Our Roots</h2>
+                <p>A journey of flavor, tradition, and innovation.</p>
+            </div>
+
+            <div class="story-grid">
+                <div class="story-text fade-in">
+                    <h3>Authenticity in Every Bite</h3>
+                    <div class="decor-line"></div>
+                    <p>It started with a simple idea: bringing the unforgettable, explosive flavors of midnight street
+                        food into a premium, accessible format. We traveled back to the bustling spice markets, sourcing
+                        whole coriander, turmeric, and fiery chilies directly from local growers.</p>
+                    <p>Every roll we craft is a tribute to those origins. We don't use pre-packaged pastes; every
+                        marinade is ground fresh daily in our kitchens to ensure that unmistakable, vibrant kick.</p>
+                </div>
+                <div class="story-image-box fade-in delay-1">
+                    <!-- Reusing about_hero for the content block as well for aesthetics -->
+                    <img src="assets/about_hero.png" alt="Spices Market">
+                </div>
+            </div>
+
+            <div class="story-grid" style="margin-top: 8rem;">
+                <div class="story-image-box fade-in" style="order: -1;">
+                    <!-- Reusing hero.png for visual variety in the story -->
+                    <img src="assets/hero.png" alt="Fresh Naan Roll">
+                </div>
+                <div class="story-text fade-in delay-1">
+                    <h3>The Art of the Naan</h3>
+                    <div class="decor-line"></div>
+                    <p>A great roll relies on its foundation: the bread. Our naan is hand-stretched and slapped onto the
+                        roaring hot walls of our traditional clay tandoor oven. This rapid cooking process creates a
+                        bread that is impossibly soft on the inside, yet blistered and crispy on the outside.</p>
+                    <p> Brushed with garlic butter exactly as it leaves the fire, it forms the perfect, warm vessel for
+                        our richly spiced fillings.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Marquee Banner (Reused) -->
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <span>NO COMPROMISE</span> • <span>REAL INGREDIENTS</span> • <span>BOLD FLAVORS</span> • <span>THE ROLL
+                STUDIO</span> • <span>NO COMPROMISE</span> • <span>REAL INGREDIENTS</span> • <span>BOLD FLAVORS</span> •
+            <span>THE ROLL STUDIO</span> •
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

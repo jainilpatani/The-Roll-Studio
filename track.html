@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order | The Roll Studio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        body {
+            background: var(--bg-dark);
+            color: white;
+            padding-top: 100px;
+        }
+
+        .tracker-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .track-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 3rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            border-radius: 6px;
+            font-family: inherit;
+            box-sizing: border-box;
+            text-align: center;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* Tracker UI */
+        .progress-bar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 3rem;
+            position: relative;
+        }
+
+        .progress-line {
+            position: absolute;
+            top: 25px;
+            /* Half of circle height */
+            left: 25px;
+            right: 25px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1;
+        }
+
+        .progress-line-fill {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            height: 4px;
+            background: var(--primary-color);
+            z-index: 2;
+            transition: width 0.5s ease;
+            width: 0%;
+            /* Dynamic */
+        }
+
+        .step-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--bg-dark);
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            z-index: 3;
+            transition: all 0.5s ease;
+        }
+
+        .step-circle.active {
+            border-color: var(--primary-color);
+            background: var(--primary-color);
+            box-shadow: 0 0 15px var(--primary-color);
+        }
+
+        .step-label {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            transition: color 0.5s ease;
+        }
+
+        .step-label.active {
+            color: white;
+            font-weight: 600;
+        }
+
+        .step-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 33%;
+        }
+
+        #orderInfo {
+            display: none;
+            margin-top: 2rem;
+            text-align: left;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="assets/logo_single.png" alt="Logo" class="logo-img">
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="profile.html" class="nav-link">My Profile</a></li>
+                <li><a href="index.html" class="nav-link">Home</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="tracker-container fade-in visible">
+        <h2>Live Tracker</h2>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">Enter your Order ID to track preparation.</p>
+
+        <div class="track-box">
+            <div style="display: flex; gap: 1rem;">
+                <input type="text" id="orderInput" class="form-control" placeholder="ORD-XXXXX"
+                    style="margin-bottom: 0;">
+                <button class="btn btn-primary" onclick="trackOrder()">Track</button>
+            </div>
+
+            <!-- Dynamic UI -->
+            <div id="trackerUI" style="display: none;">
+
+                <h3 id="trackStatusText" style="margin-top: 3rem; font-size: 1.8rem; color: var(--primary-color);">
+                    Received</h3>
+
+                <div class="progress-bar-container">
+                    <div class="progress-line"></div>
+                    <div class="progress-line-fill" id="progressFill"></div>
+
+                    <div class="step-wrapper">
+                        <div class="step-circle active" id="circle1">📝</div>
+                        <div class="step-label active" id="label1">Received</div>
+                    </div>
+
+                    <div class="step-wrapper">
+                        <div class="step-circle" id="circle2">🔥</div>
+                        <div class="step-label" id="label2">Preparing</div>
+                    </div>
+
+                    <div class="step-wrapper">
+                        <div class="step-circle" id="circle3">🛍️</div>
+                        <div class="step-label" id="label3">Ready</div>
+                    </div>
+                </div>
+
+                <div id="orderInfo">
+                    <h4 style="margin-top: 0; color: var(--text-muted);">Order Details</h4>
+                    <p id="detailsText" style="margin: 0; line-height: 1.5;"></p>
+                </div>
+            </div>
+
+            <p id="errorMsg" style="color: #ff4757; margin-top: 2rem; display: none;">Order not found.</p>
+        </div>
+    </div>
+
+    <script>
+        let pollingInterval = null;
+        let currentOrderId = null;
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const orderParam = urlParams.get('id');
+
+        if (orderParam) {
+            document.getElementById('orderInput').value = orderParam;
+            trackOrder();
+        }
+
+        async function trackOrder() {
+            const val = document.getElementById('orderInput').value.trim();
+            if (!val) return;
+
+            currentOrderId = val;
+
+            // Initial fetch
+            await fetchStatus();
+
+            // Start polling every 3 seconds
+            if (pollingInterval) clearInterval(pollingInterval);
+            pollingInterval = setInterval(fetchStatus, 3000);
+        }
+
+        async function fetchStatus() {
+            try {
+                const res = await fetch(`/api/orders/${currentOrderId}`);
+                if (!res.ok) {
+                    showError();
+                    return;
+                }
+                const order = await res.json();
+                updateUI(order);
+            } catch (e) {
+                console.error("Failed to fetch order", e);
+            }
+        }
+
+        function updateUI(order) {
+            document.getElementById('errorMsg').style.display = 'none';
+            document.getElementById('trackerUI').style.display = 'block';
+
+            const fill = document.getElementById('progressFill');
+            const c1 = document.getElementById('circle1');
+            const c2 = document.getElementById('circle2');
+            const c3 = document.getElementById('circle3');
+
+            const l1 = document.getElementById('label1');
+            const l2 = document.getElementById('label2');
+            const l3 = document.getElementById('label3');
+
+            const statusText = document.getElementById('trackStatusText');
+
+            // Reset
+            c2.classList.remove('active'); c3.classList.remove('active');
+            l2.classList.remove('active'); l3.classList.remove('active');
+
+            if (order.status === 'New') {
+                fill.style.width = '0%';
+                statusText.textContent = 'Received';
+            } else if (order.status === 'Preparing') {
+                fill.style.width = '50%';
+                c2.classList.add('active');
+                l2.classList.add('active');
+                statusText.textContent = 'Preparing in Kitchen';
+            } else if (order.status === 'Ready' || order.status === 'Completed') {
+                fill.style.width = '100%';
+                c2.classList.add('active');
+                l2.classList.add('active');
+                c3.classList.add('active');
+                l3.classList.add('active');
+                statusText.textContent = order.status === 'Ready' ? 'Ready for Pickup!' : 'Order Complete';
+
+                // Stop polling if done
+                if (order.status === 'Completed' && pollingInterval) {
+                    clearInterval(pollingInterval);
+                }
+            }
+
+            // Populate details
+            const info = document.getElementById('orderInfo');
+            info.style.display = 'block';
+            let tops = order.details.toppings.length > 0 ? ` + ${order.details.toppings.join(', ')}` : '';
+            let dnk = order.details.drink ? ` | Drink: ${order.details.drink}` : '';
+
+            document.getElementById('detailsText').innerText =
+                `${order.details.quantity}x ${order.details.protein} on ${order.details.base}${tops}${dnk}\n` +
+                `Total: ${order.details.total}\n` +
+                `Name: ${order.customer.name}`;
+        }
+
+        function showError() {
+            document.getElementById('errorMsg').style.display = 'block';
+            document.getElementById('trackerUI').style.display = 'none';
+            if (pollingInterval) clearInterval(pollingInterval);
+        }
+    </script>
+</body>
+
+</html>

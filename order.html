@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Your Roll | The Roll Studio</title>
+    <meta name="description" content="Place your order online for premium Indian Naan Rolls.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .order-page-wrapper {
+            min-height: 100vh;
+            background: linear-gradient(rgba(18, 18, 18, 0.85), rgba(18, 18, 18, 0.98)), url('assets/order_hero.png') center/cover no-repeat;
+            background-attachment: fixed;
+            padding-top: 120px;
+            padding-bottom: 80px;
+        }
+
+        .order-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(30, 30, 30, 0.7);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        .order-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .order-header h1 {
+            color: var(--primary-color);
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        .form-section {
+            margin-bottom: 3rem;
+            padding-bottom: 2.5rem;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
+        }
+
+        .form-section h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .step-number {
+            background: var(--primary-color);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .selection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Custom Radio/Checkbox Styling */
+        .option-card {
+            position: relative;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            text-align: center;
+        }
+
+        .option-card:hover {
+            border-color: rgba(226, 94, 62, 0.5);
+            background: rgba(226, 94, 62, 0.05);
+            transform: translateY(-5px);
+        }
+
+        .option-input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .option-content h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .option-price {
+            color: var(--accent-color);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* Active State */
+        .option-input:checked+.option-content {
+            /* Styles applied to content when checked */
+        }
+
+        .option-card:has(.option-input:checked) {
+            border-color: var(--primary-color);
+            background: rgba(226, 94, 62, 0.1);
+            box-shadow: 0 10px 20px rgba(226, 94, 62, 0.2);
+        }
+
+        .option-card:has(.option-input:checked)::after {
+            content: '✓';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--primary-color);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        /* Form Controls */
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .form-control {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 1.2rem;
+            border-radius: 12px;
+            color: white;
+            font-family: var(--font-body);
+            transition: var(--transition-fast);
+            font-size: 1.1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(226, 94, 62, 0.2);
+        }
+
+        /* Order Summary Bar */
+        .sticky-summary {
+            position: sticky;
+            bottom: 2rem;
+            background: rgba(30, 30, 30, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(226, 94, 62, 0.5);
+            border-radius: 20px;
+            padding: 1.5rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(226, 94, 62, 0.1);
+            z-index: 100;
+            margin-top: 3rem;
+        }
+
+        .summary-details {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+        }
+
+        .qty-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .qty-btn:hover {
+            color: var(--primary-color);
+        }
+
+        .qty-input {
+            background: transparent;
+            border: none;
+            color: white;
+            width: 40px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            pointer-events: none;
+        }
+
+        .total-amount {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+        .submit-btn {
+            font-size: 1.2rem;
+            padding: 1.2rem 3rem;
+        }
+
+        /* Success Modal */
+        .success-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(18, 18, 18, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        .success-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .success-modal {
+            text-align: center;
+            transform: scale(0.8);
+            transition: var(--transition-smooth);
+        }
+
+        .success-overlay.active .success-modal {
+            transform: scale(1);
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            font-size: 2.5rem;
+            box-shadow: 0 0 30px rgba(46, 138, 94, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .order-container {
+                padding: 1.5rem;
+            }
+
+            .sticky-summary {
+                flex-direction: column;
+                gap: 1.5rem;
+                padding: 1.5rem;
+                text-align: center;
+                bottom: 1rem;
+            }
+
+            .summary-details {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .submit-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="assets/logo_single.png" alt="The Roll Studio Logo" class="logo-img">
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html#menu" class="nav-link">Menu</a></li>
+                <li><a href="about.html" class="nav-link">Our Story</a></li>
+                <li><a href="order.html" class="nav-link order-btn" style="background: var(--secondary-color);">Build
+                        Roll</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="order-page-wrapper">
+        <div class="container animate-up">
+            <div class="order-container">
+                <div class="order-header">
+                    <h1>Build Your Roll</h1>
+                    <p>100% Vegetarian. Masterfully Spiced. Completely Yours.</p>
+                </div>
+
+                <form id="orderForm">
+
+                    <!-- STEP 1: NAAN BASE -->
+                    <div class="form-section fade-in delay-1">
+                        <h3><span class="step-number">1</span> Choose Your Base</h3>
+                        <div class="selection-grid">
+                            <label class="option-card">
+                                <input type="radio" name="base" value="50" class="option-input" checked>
+                                <div class="option-content">
+                                    <h4>Classic Garlic Naan</h4>
+                                    <span class="option-price">₹50</span>
+                                </div>
+                            </label>
+
+                            <label class="option-card">
+                                <input type="radio" name="base" value="60" class="option-input">
+                                <div class="option-content">
+                                    <h4>Butter Naan</h4>
+                                    <span class="option-price">₹60</span>
+                                </div>
+                            </label>
+
+                            <label class="option-card">
+                                <input type="radio" name="base" value="70" class="option-input">
+                                <div class="option-content">
+                                    <h4>Chili Garlic Naan</h4>
+                                    <span class="option-price">₹70</span>
+                                </div>
+                            </label>
+
+                            <label class="option-card">
+                                <input type="radio" name="base" value="50" class="option-input">
+                                <div class="option-content">
+                                    <h4>Whole Wheat Roti</h4>
+                                    <span class="option-price">₹50</span>
+                                </div>
+                            </label>
+
+                            <label class="option-card">
+                                <input type="radio" name="base" value="0" class="option-input">
+                                <div class="option-content">
+                                    <h4>No Base (Drink Only)</h4>
+                                    <span class="option-price">₹0</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- STEP 2: PROTEIN -->
+                    <div class="form-section fade-in delay-2">
+                        <h3><span class="step-number">2</span> Choose Your Protein</h3>
+                        <p style="margin-bottom: 1.5rem; color: var(--text-muted);">Select one primary filling for your
+                            roll.</p>
+                        <div class="selection-grid">
+                            <label class="option-card">
+                                <input type="radio" name="protein" value="180" class="option-input" checked>
+                                <div class="option-content">
+                                    <h4>Paneer Tikka</h4>
+                                    <span class="option-price">₹180</span>
+                                </div>
+                            </label>
+
+                            <label class="option-card">
+                                <input type="radio" name="protein" value="160" class="option-input">
+                                <div class="option-content">
+                                    <h4>Soya Chaap</h4>
+                                    <span class="option-price">₹160</span>
+                                </div>
+                            </label>
+
+                            <label class="option-card">
+                                <input type="radio" name="protein" value="190" class="option-input">
+                                <div class="option-content">
+                                    <h4>Mushroom Kadai</h4>
+                                    <span class="option-price">₹190</span>
+                                </div>
+                            </label>
+
+                            <label class="option-card">
+                                <input type="radio" name="protein" value="150" class="option-input">
+                                <div class="option-content">
+                                    <h4>Aloo Tikki (Potato)</h4>
+                                    <span class="option-price">₹150</span>
+                                </div>
+                            </label>
+
+                            <label class="option-card">
+                                <input type="radio" name="protein" value="0" class="option-input">
+                                <div class="option-content">
+                                    <h4>No Protein (Drink Only)</h4>
+                                    <span class="option-price">₹0</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- STEP 3: TOPPINGS & SAUCES -->
+                    <div class="form-section fade-in delay-3">
+                        <h3><span class="step-number">3</span> Add Toppings & Sauces</h3>
+                        <p style="margin-bottom: 1.5rem; color: var(--text-muted);">Customize your flavor profile. Add
+                            as many as you like!</p>
+                        <div class="selection-grid">
+                            <label class="option-card">
+                                <input type="checkbox" name="topping" value="20" class="option-input">
+                                <div class="option-content">
+                                    <h4>Mint Chutney</h4>
+                                    <span class="option-price">+₹20</span>
+                                </div>
+                            </label>
+
+                            <label class="option-card">
+                                <input type="checkbox" name="topping" value="20" class="option-input">
+                                <div class="option-content">
+                                    <h4>Spicy Mayo</h4>
+                                    <span class="option-price">+₹20</span>
+                                </div>
+                            </label>
+
+                            <label class="option-card">
+                                <input type="checkbox" name="topping" value="30" class="option-input">
+                                <div class="option-content">
+                                    <h4>Extra Cheese</h4>
+                                    <span class="option-price">+₹30</span>
+                                </div>
+                            </label>
+
+                            <label class="option-card">
+                                <input type="checkbox" name="topping" value="15" class="option-input" checked>
+                                <div class="option-content">
+                                    <h4>Pickled Onions</h4>
+                                    <span class="option-price">+₹15</span>
+                                </div>
+                            </label>
+
+                            <label class="option-card">
+                                <input type="checkbox" name="topping" value="10" class="option-input">
+                                <div class="option-content">
+                                    <h4>Fresh Coriander</h4>
+                                    <span class="option-price">+₹10</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- STEP 4: DRINKS -->
+                    <div class="form-section fade-in delay-3">
+                        <h3><span class="step-number">4</span> Add a Refreshing Drink</h3>
+                        <p style="margin-bottom: 1.5rem; color: var(--text-muted);">Cool down with our signature
+                            beverages.</p>
+                        <div class="selection-grid">
+                            <label class="option-card">
+                                <input type="radio" name="drink" value="0" class="option-input" checked>
+                                <div class="option-content">
+                                    <h4>No Drink</h4>
+                                    <span class="option-price">₹0</span>
+                                </div>
+                            </label>
+
+                            <label class="option-card">
+                                <input type="radio" name="drink" value="80" class="option-input">
+                                <div class="option-content">
+                                    <h4>Smoked Cumin Chaas</h4>
+                                    <span class="option-price">+₹80</span>
+                                </div>
+                            </label>
+
+                            <label class="option-card">
+                                <input type="radio" name="drink" value="120" class="option-input">
+                                <div class="option-content">
+                                    <h4>Alphonso Mango Lassi</h4>
+                                    <span class="option-price">+₹120</span>
+                                </div>
+                            </label>
+
+                            <label class="option-card">
+                                <input type="radio" name="drink" value="110" class="option-input">
+                                <div class="option-content">
+                                    <h4>Cardamom Rose Lassi</h4>
+                                    <span class="option-price">+₹110</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- STEP 5: DETAILS -->
+                    <div class="form-section fade-in delay-3" style="border-bottom: none;">
+                        <h3><span class="step-number">5</span> Your Details</h3>
+                        <div
+                            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem;">
+                            <div class="input-group">
+                                <input type="text" id="name" class="form-control" required placeholder="Full Name">
+                            </div>
+                            <div class="input-group">
+                                <input type="tel" id="phone" class="form-control" required placeholder="Phone Number">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <textarea id="instructions" class="form-control" rows="2"
+                                placeholder="Any special cooking instructions?"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- STICKY SUMMARY & SUBMIT -->
+                    <div class="sticky-summary fade-up delay-3">
+                        <div class="summary-details">
+                            <div class="qty-controls">
+                                <button type="button" id="btnMinus" class="qty-btn">−</button>
+                                <input type="text" id="rollQty" class="qty-input" value="1" readonly>
+                                <button type="button" id="btnPlus" class="qty-btn">+</button>
+                            </div>
+                            <div class="total-amount" id="totalPrice">₹0</div>
+                        </div>
+                        <button type="submit" class="btn btn-primary submit-btn">Confirm Order</button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="success-overlay" id="successModal">
+        <div class="success-modal">
+            <h2 style="color: var(--primary-color);">Order Placed Successfully!</h2>
+            <p>Your order <strong id="successOrderId"></strong> is now being prepared by our chefs.</p>
+            <p>You can track its live progress or pick it up in 15 minutes.</p>
+            <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center;">
+                <button class="btn btn-primary" id="trackOrderBtn">Track Live Status</button>
+                <button class="btn" style="background: rgba(255,255,255,0.1); color: white; border: none;"
+                    onclick="window.location.href='index.html'">Back to Home</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=2"></script>
+    <script>
+        // Custom Order Logic
+        const formInputs = document.querySelectorAll('.option-input');
+        const totalPriceEl = document.getElementById('totalPrice');
+        const qtyInput = document.getElementById('rollQty');
+        const btnMinus = document.getElementById('btnMinus');
+        const btnPlus = document.getElementById('btnPlus');
+        const orderForm = document.getElementById('orderForm');
+        const successModal = document.getElementById('successModal');
+
+        function calculateCustomTotal() {
+            let basePrice = 0;
+
+            // Get selected Base
+            const selectedBase = document.querySelector('input[name="base"]:checked');
+            if (selectedBase) basePrice += parseInt(selectedBase.value);
+
+            // Get selected Protein
+            const selectedProtein = document.querySelector('input[name="protein"]:checked');
+            if (selectedProtein) basePrice += parseInt(selectedProtein.value);
+
+            // Get selected Toppings
+            const selectedToppings = document.querySelectorAll('input[name="topping"]:checked');
+            selectedToppings.forEach(t => {
+                basePrice += parseInt(t.value);
+            });
+
+            // Get selected Drink
+            const selectedDrink = document.querySelector('input[name="drink"]:checked');
+            if (selectedDrink) basePrice += parseInt(selectedDrink.value);
+
+            // Multiply by Quantity
+            const qty = parseInt(qtyInput.value);
+            const finalTotal = basePrice * qty;
+
+            totalPriceEl.textContent = `₹${finalTotal}`;
+        }
+
+        // Add listeners to all selection inputs
+        formInputs.forEach(input => {
+            input.addEventListener('change', calculateCustomTotal);
+        });
+
+        // Quantity controls
+        btnMinus.addEventListener('click', () => {
+            let current = parseInt(qtyInput.value);
+            if (current > 1) {
+                qtyInput.value = current - 1;
+                calculateCustomTotal();
+            }
+        });
+
+        btnPlus.addEventListener('click', () => {
+            let current = parseInt(qtyInput.value);
+            if (current < 20) {
+                qtyInput.value = current + 1;
+                calculateCustomTotal();
+            }
+        });
+
+        // Auto-select based on URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const itemParam = urlParams.get('item');
+        if (itemParam) {
+            const itemMap = {
+                'Soya Chaap Tikka': { name: 'protein', value: '160', isDrink: false },
+                'Paneer Makhani Roll': { name: 'protein', value: '180', isDrink: false },
+                'Spicy Mushroom Kadai': { name: 'protein', value: '190', isDrink: false },
+                'Smoked Cumin Chaas': { name: 'drink', value: '80', isDrink: true },
+                'Alphonso Mango Lassi': { name: 'drink', value: '120', isDrink: true },
+                'Cardamom Rose Lassi': { name: 'drink', value: '110', isDrink: true }
+            };
+
+            const mapping = itemMap[itemParam];
+            if (mapping) {
+                const radio = document.querySelector(`input[name="${mapping.name}"][value="${mapping.value}"]`);
+                if (radio) {
+                    radio.checked = true;
+                }
+
+                if (mapping.isDrink) {
+                    const noBase = document.querySelector('input[name="base"][value="0"]');
+                    const noProtein = document.querySelector('input[name="protein"][value="0"]');
+                    if (noBase) noBase.checked = true;
+                    if (noProtein) noProtein.checked = true;
+                    document.querySelectorAll('input[name="topping"]').forEach(t => t.checked = false);
+                }
+            }
+        }
+
+        // Initial Calculation
+        calculateCustomTotal();
+
+        // Form Submit
+        orderForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Gather order details
+            const orderId = 'ORD-' + Math.floor(Math.random() * 100000);
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const instructions = document.getElementById('instructions').value;
+            const total = totalPriceEl.textContent;
+            const quantity = parseInt(qtyInput.value);
+
+            const selectedBase = document.querySelector('input[name="base"]:checked');
+            const baseVal = parseInt(selectedBase.value);
+            const baseLabel = selectedBase.nextElementSibling.querySelector('h4').innerText;
+
+            const selectedProtein = document.querySelector('input[name="protein"]:checked');
+            const proteinVal = parseInt(selectedProtein.value);
+            const proteinLabel = selectedProtein.nextElementSibling.querySelector('h4').innerText;
+
+            const selectedDrink = document.querySelector('input[name="drink"]:checked');
+            const drinkVal = selectedDrink ? parseInt(selectedDrink.value) : 0;
+            const drinkLabel = selectedDrink && drinkVal > 0 ? selectedDrink.nextElementSibling.querySelector('h4').innerText : null;
+
+            const toppings = [];
+            document.querySelectorAll('input[name="topping"]:checked').forEach(cb => {
+                toppings.push(cb.nextElementSibling.querySelector('h4').innerText);
+            });
+
+            const orderData = {
+                id: orderId,
+                customer: { name, phone },
+                details: {
+                    base: baseLabel,
+                    protein: proteinLabel,
+                    drink: drinkLabel,
+                    toppings: toppings,
+                    specialInstructions: instructions,
+                    quantity: quantity,
+                    total: total
+                },
+                total: total,
+                status: 'New',
+                timestamp: new Date().toISOString()
+            };
+
+            try {
+                const res = await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(orderData)
+                });
+
+                if (res.ok) {
+                    document.getElementById('successOrderId').textContent = orderId;
+                    successModal.classList.add('active'); // Keep original class-based activation
+
+                    document.getElementById('trackOrderBtn').onclick = () => {
+                        window.location.href = `track.html?id=${orderId}`;
+                    };
+                } else {
+                    alert('Error placing order. Please try again.');
+                }
+            } catch (error) {
+                console.error('Error saving order:', error);
+                alert('Error connecting to server. Please try again.');
+            }
+        });
+    </script>
+</body>
+
+</html>

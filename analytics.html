@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics | The Roll Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="assets/logo_single.png" alt="Logo" class="sidebar-logo">
+                <h2>Owner Portal</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="admin.html" class="nav-link"><span class="icon">📈</span> Live Orders</a>
+                </li>
+                <li class="nav-item"><a href="history.html" class="nav-link"><span class="icon">📜</span> History</a>
+                </li>
+                <li class="nav-item"><a href="inventory.html" class="nav-link"><span class="icon">📦</span>
+                        Inventory</a></li>
+                <li class="nav-item"><a href="#" class="nav-link active"><span class="icon">📊</span> Analytics</a></li>
+                <li class="nav-item"><a href="index.html" class="nav-link"><span class="icon">🌐</span> View Site</a>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="main-content" style="padding: 2rem 3rem; overflow-y: auto;">
+            <header style="margin-bottom: 2rem;">
+                <h1>Business Analytics</h1>
+                <p style="color: var(--text-muted);">Overview of your revenue and order volume.</p>
+            </header>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                <div class="order-card" style="text-align: center;">
+                    <h3 style="color: var(--text-muted); font-size: 1.1rem;">Total Revenue</h3>
+                    <div id="revMetric" style="font-size: 3rem; font-weight: 800; color: var(--primary-color);">₹0</div>
+                </div>
+                <div class="order-card" style="text-align: center;">
+                    <h3 style="color: var(--text-muted); font-size: 1.1rem;">Total Orders Completed</h3>
+                    <div id="orderMetric" style="font-size: 3rem; font-weight: 800; color: var(--accent-color);">0</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        async function fetchAnalytics() {
+            try {
+                const res = await fetch('/api/analytics');
+                if (res.status === 401) window.location.href = '/login.html';
+                const data = await res.json();
+                document.getElementById('revMetric').textContent = `₹${data.revenue || 0}`;
+                document.getElementById('orderMetric').textContent = data.totalOrders || 0;
+            } catch (e) { console.error("Failed to load analytics"); }
+        }
+        fetchAnalytics();
+    </script>
+</body>
+
+</html>
